@@ -5,8 +5,17 @@ public class App {
     public static void main(String[] args) {
         ApplicationContext applicationContext =
                 new AnnotationConfigApplicationContext(AppConfig.class);
-        HelloWorld bean =
+
+        HelloWorld helloWorldOne =
                 (HelloWorld) applicationContext.getBean("helloworld");
-        System.out.println(bean.getMessage());
+        HelloWorld helloWorldTwo =
+                (HelloWorld) applicationContext.getBean("helloworld");
+
+        Cat catOne = (Cat) applicationContext.getBean("cat");
+        Cat catTwo = (Cat) applicationContext.getBean("cat");
+
+        System.out.println(helloWorldOne.getMessage());
+        System.out.println(helloWorldOne == helloWorldTwo);
+        System.out.println(catOne == catTwo);
     }
 }
